@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetria BMVC - Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Dashboard - Infraestrutura</h1>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/logout" class="btn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="grid-container">
+        <section class="dashboard-section">
+            <h2>Servidores Provisionados</h2>
+            <div class="table-container">
+                <table id="nos-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Hostname</th>
+                            <th>IP</th>
+                            <th>Stack</th>
+                            <th>Status</th>
+                            <th>CPU Load (%)</th>
+                            <th>RAM Load (%)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Linhas renderizadas via Jinja2 -->
+                        {% for no in nos %}
+                        <tr id="node-{{ no.id }}">
+                            <td>{{ no.id }}</td>
+                            <td>{{ no.hostname }}</td>
+                            <td>{{ no.ip }}</td>
+                            <td>{{ no.tipo_stack }}</td>
+                            <td>
+                                <span class="status-badge {% if no.status_ativo %}ativo{% else %}inativo{% endif %}">
+                                    {{ "Ativo" if no.status_ativo else "Inativo" }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar cpu-bar" id="cpu-{{ no.id }}" style="width: 0%">0%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar ram-bar" id="ram-{{ no.id }}" style="width: 0%">0%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn btn-delete" onclick="deletarNo({{ no.id }})">Remover</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="form-container">
+                <h3>Adicionar Novo Nó</h3>
+                <form id="add-no-form">
+                    <input type="text" id="hostname" placeholder="Hostname (ex: web-01)" required>
+                    <input type="text" id="ip" placeholder="Endereço IP (ex: 192.168.1.10)" required>
+                    <input type="text" id="stack" placeholder="Tipo de Stack (ex: Web, DB)" required>
+                    <label>
+                        <input type="checkbox" id="status" checked> Ativo
+                    </label>
+                    <button type="submit" class="btn">Cadastrar Nó</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

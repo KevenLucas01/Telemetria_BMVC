@@ -1,0 +1,21 @@
+# Ambientes virtuais
+venv/
+env/
+
+# Cache e artefatos Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Banco de dados local
+*.sqlite3
+*.db
+
+# Variáveis de ambiente
+.env
+
+# IDE (VS Code)
+.vscode/
+
+# Arquivos de instruções/diretrizes
+*.md
